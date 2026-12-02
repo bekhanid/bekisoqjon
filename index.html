@@ -14,12 +14,12 @@
 /* VOICE quiet, personal, first person: a calm notebook page on warm cream, espresso + bronze + olive
    IDEA a personal homepage: short intro, then one section at a time from the menu
    PICTURE a small flat drawing of the scales of justice on an open book
-   COLOUR Sky: pale blue #f4f8fc, navy #0f2540, bright blue #2563eb; amber for teaching, teal for moot court
+   COLOUR Warm white (default): #fffcf7 ground, ink #1f1b18, one coral accent #e06a3b; Sky and Sand kept as ?theme= options
    TYPE Inter throughout
    LAYOUT one centred column ~900px; header name left, menu right; views swap below a rule */
 :root{color-scheme:light;--bg:#f4f8fc;--ink:#0f2540;--soft:#33465e;--mute:#5b6b80;--line:#dbe5f0;--card:#ffffff;--olive:#2563eb;--olive2:#1d4ed8;--otint:#e3edfb;--ochre:#d97706;--slate:#0d9488;--grey:#a7b4c4;--coral:#e5484d;--esp:#0f2540;--logo2:#3b82f6;--btn:#2563eb;--onbtn:#fff;--big:#2563eb;--ict-bg:#fdf0dc;--ict:#92520a;--icm-bg:#dcf3f0;--icm:#0b6b63;--ics-bg:#e9eef5;--ics:#46576d;--a0:#0f2540;--a1:#1d4ed8;--a2:#3b82f6;--a3:#d97706;--a4:#f59e0b;--a5:#fbbf24;--b0:#f8fbff;--b1:#dbe5f0;--b2:#c7d3e3;--b3:#aebfd4;--body:Inter,system-ui,sans-serif}
 :root[data-skin=sand]{--bg:#eeebe4;--ink:#1e1d1a;--soft:#3e3c37;--mute:#7f7a6e;--line:#d8d3c6;--card:#e3dfd6;--olive:#1e1d1a;--olive2:#000;--otint:#d8d3c6;--ochre:#9a6b3f;--slate:#5f7a6a;--grey:#b5ae9f;--coral:#b4533c;--esp:#1e1d1a;--logo2:#7f7a6e;--btn:#1e1d1a;--onbtn:#eeebe4;--big:#1e1d1a;--ict-bg:#d8d3c6;--ict:#6b4a2b;--icm-bg:#d8d3c6;--icm:#3f5a4a;--ics-bg:#d8d3c6;--ics:#4e4a42;--a0:#1e1d1a;--a1:#3e3c37;--a2:#6b675d;--a3:#9a6b3f;--a4:#b98a5c;--a5:#d2b48c;--b0:#f6f4ef;--b1:#d8d3c6;--b2:#c9c3b5;--b3:#b5ae9f;--body:"Roboto Mono",ui-monospace,monospace}
-:root[data-skin=warm]{--bg:#fffcf7;--ink:#1f1b18;--soft:#3f3833;--mute:#7a716a;--line:#efe6da;--card:#ffffff;--olive:#d2552a;--olive2:#b4461f;--otint:#fbe7dc;--ochre:#e06a3b;--slate:#3f7d74;--grey:#c9bfb3;--coral:#e06a3b;--esp:#1f1b18;--logo2:#e06a3b;--btn:#e06a3b;--onbtn:#fff;--big:#e06a3b;--ict-bg:#fbe7dc;--ict:#9a3d17;--icm-bg:#e2f0ed;--icm:#2d5f58;--ics-bg:#f3ede5;--ics:#5d554e;--a0:#1f1b18;--a1:#3f3833;--a2:#6d635b;--a3:#e06a3b;--a4:#f08a5d;--a5:#f6b08f;--b0:#fffdf9;--b1:#efe6da;--b2:#e3d7c7;--b3:#d2c3b0;--body:Inter,system-ui,sans-serif}
+:root[data-skin=warm]{--lawc:#1f1b18;--bg:#fffcf7;--ink:#1f1b18;--soft:#3f3833;--mute:#7a716a;--line:#efe6da;--card:#ffffff;--olive:#d2552a;--olive2:#b4461f;--otint:#fbe7dc;--ochre:#e06a3b;--slate:#3f7d74;--grey:#c9bfb3;--coral:#e06a3b;--esp:#1f1b18;--logo2:#e06a3b;--btn:#e06a3b;--onbtn:#fff;--big:#e06a3b;--ict-bg:#fbe7dc;--ict:#9a3d17;--icm-bg:#e2f0ed;--icm:#2d5f58;--ics-bg:#f3ede5;--ics:#5d554e;--a0:#1f1b18;--a1:#3f3833;--a2:#6d635b;--a3:#e06a3b;--a4:#f08a5d;--a5:#f6b08f;--b0:#fffdf9;--b1:#efe6da;--b2:#e3d7c7;--b3:#d2c3b0;--body:Inter,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 var(--body);overflow-x:clip}
@@ -103,7 +103,7 @@ main{padding-block:40px 64px;min-height:60vh}
 .tk{position:relative;height:48px}
 .tk::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed var(--line)}
 .br{position:absolute;top:17px;height:14px;border-radius:7px;min-width:8px}
-.law .br{background:var(--olive)}.moot .br{background:var(--slate)}.sat .br{background:var(--ochre)}.study .br{background:var(--grey)}
+.law .br{background:var(--lawc,var(--olive))}.moot .br{background:var(--slate)}.sat .br{background:var(--ochre)}.study .br{background:var(--grey)}
 .br.fut{background:repeating-linear-gradient(135deg,var(--grey) 0 4px,var(--bg) 4px 8px)!important;border:1px solid var(--grey)}
 .open .br{background:transparent!important;border:2px dashed var(--coral)}
 .tr.hide{display:none}
@@ -215,7 +215,7 @@ footer a{text-decoration:none;border-bottom:1px dotted var(--mute)}
     <div class="tl" id="tl"></div>
     <div class="ax"><div></div><div class="ticks" id="ticks"></div></div>
     <div class="key">
-      <span><i style="background:var(--olive)"></i><span data-uz="Huquqiy amaliyot" data-ru="Юридическая практика">Legal practice</span></span>
+      <span><i style="background:var(--lawc,var(--olive))"></i><span data-uz="Huquqiy amaliyot" data-ru="Юридическая практика">Legal practice</span></span>
       <span><i style="background:var(--slate)"></i><span data-ru="Муткорт">Moot court</span></span>
       <span><i style="background:var(--ochre)"></i>SATashkent</span>
       <span><i style="background:var(--grey)"></i><span data-uz="Ta’lim" data-ru="Учёба">Study</span></span>
@@ -381,7 +381,7 @@ footer a{text-decoration:none;border-bottom:1px dotted var(--mute)}
   ];
   // --------------------------------
 
-  const DEFAULT_SKIN = 'sand'; // 'sky' | 'sand' | 'warm'
+  const DEFAULT_SKIN = 'warm'; // 'sky' | 'sand' | 'warm'
   try { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.dataset.skin = ['sky','sand','warm'].includes(t) ? t : DEFAULT_SKIN; } catch (e) { document.documentElement.dataset.skin = DEFAULT_SKIN; }
   let LANG = 'en';
   const T = (en, uz, ru) => LANG === 'uz' ? uz : LANG === 'ru' ? (ru ?? en) : en;
