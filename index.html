@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bek Isoqjonov</title>
+<meta name="description" content="Bek Isoqjonov — final-year law student at Tashkent State University of Law. Legal internships, advocacy and SAT English teaching.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE bright and clear, high contrast for easy reading: a law student's case file, precise rather than loud
+   IDEA a court filing: caption block, a docket of dated entries, numbered findings
+   PICTURE the docket: two tracks (law practice, SATashkent) on one true time axis, 2021 to 2027
+   COLOUR white paper, deep filing navy band, Uzbek sky blue for SATashkent, seal red for what matters
+   TYPE Source Serif 4 for the caption and headings, IBM Plex Sans for text
+   LAYOUT navy caption band with name and key figures; full-width docket under it; findings in two columns; phone stacks */
+:root{color-scheme:light;
+--bg:#ffffff;
+--ink:#0f1720;
+--soft:#2f3b48;
+--rule:#cfe0f5;
+--panel:#eef6ff;
+--navy:#1668e3;
+--onnavy:#ffffff;
+--onnavy2:#ffffff;
+--law:#1668e3;
+--sat:#00a88f;
+--study:#9aa9ba;
+--red:#e5343a;
+--sun:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:1.08;margin:0}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+/* caption */
+.cap{background:var(--navy);color:var(--onnavy)}
+.cap .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.matter{color:var(--sun);font-size:16px;font-weight:600;margin:0 0 10px}
+.cap h1{font-size:clamp(42px,6.4vw,76px)}
+.role{font-size:clamp(17px,1.8vw,20px);margin:14px 0 0;color:var(--onnavy2);max-width:34em}
+.seek{display:inline-flex;gap:10px;align-items:center;margin-top:22px;padding:12px 18px;background:var(--sun);color:#0f1720;border-radius:8px;font-weight:600}
+.seek i{width:10px;height:10px;border-radius:50%;background:var(--red);flex:none}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #ffffff40}
+.fig1{padding:16px 0 4px;border-bottom:1px solid #ffffff26}
+.fig1:nth-child(odd){padding-right:16px;border-right:1px solid #ffffff26}
+.fig1:nth-child(even){padding-left:16px}
+.fig1 b{display:block;color:var(--sun);font:700 clamp(30px,3.6vw,42px)/1 "Source Serif 4",Georgia,serif;white-space:nowrap}
+.fig1 span{color:#fff;font-size:15.5px;font-weight:500}
+nav.scroll{display:flex;gap:6px 22px;flex-wrap:wrap;margin-top:28px;font-size:15px}
+nav.scroll a{text-decoration:none;color:#fff;font-weight:500;border-bottom:2px solid #ffffff66}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--sun)}
+/* docket */
+.dk h2{color:var(--navy);font-size:clamp(26px,3vw,34px)}
+.lead{color:var(--soft);font-size:18px;margin:8px 0 22px;max-width:62ch}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15.5px;font-weight:500;color:var(--soft);margin-bottom:14px}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{width:22px;height:10px;border-radius:2px;display:inline-block}
+.docket{position:relative;border-top:2px solid var(--ink);margin-top:34px}
+.row{display:grid;grid-template-columns:minmax(8.5em,15em) minmax(0,1fr);align-items:center;border-bottom:1px solid var(--rule);min-height:44px}
+.row .lbl{font-size:16px;font-weight:500;padding:8px 12px 8px 0;line-height:1.3}
+.row .lbl small{display:block;color:var(--soft);font-weight:400;font-size:14px;white-space:nowrap}
+.track{position:relative;height:44px}
+.bar{position:absolute;top:12px;height:22px;border-radius:3px;min-width:6px}
+.bar.law{background:var(--law)}
+.bar.sat{background:var(--sat)}
+.bar.study{background:var(--study)}
+.bar.fut{background:repeating-linear-gradient(135deg,var(--study) 0 5px,transparent 5px 9px);border:1px solid var(--study)}
+.bar.open{background:transparent;border:2px dashed var(--red)}
+.group{color:var(--navy)!important;font:700 15px/1 "IBM Plex Sans",sans-serif;color:var(--soft);padding:16px 0 6px;border-bottom:1px solid var(--rule)}
+.axis{display:grid;grid-template-columns:minmax(8.5em,15em) minmax(0,1fr)}
+.ticks{position:relative;height:28px}
+.ticks span{position:absolute;top:6px;transform:translateX(-50%);font-size:14px;font-weight:500;color:var(--soft)}
+.now{position:absolute;top:0;bottom:0;border-left:2px solid var(--red);pointer-events:none}
+.now b{position:absolute;top:-28px;left:-1px;transform:translateX(-50%);font-size:14.5px;color:var(--red);font-weight:600;white-space:nowrap}
+.tracks-col{position:absolute;top:0;bottom:0;right:0}
+/* findings */
+.sec{border-top:1px solid var(--rule)}
+.sec .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,56px)}
+.sec h2{color:var(--navy);font-size:clamp(26px,3vw,34px);text-wrap:balance}
+.sec .aside{color:var(--soft);margin-top:12px;max-width:34ch}
+.entry{padding:0 0 22px;margin:0 0 22px;border-bottom:1px solid var(--rule)}
+.entry:last-child{border:0;margin:0;padding:0}
+.entry h3{font-size:21px}
+.meta{display:flex;flex-wrap:wrap;gap:2px 16px;color:var(--navy);font-weight:500;font-size:15.5px;margin:4px 0 8px}
+.meta span{white-space:nowrap}
+.entry ul{margin:0;padding-left:1.1em}
+.entry li{margin:3px 0}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:4px;background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red);margin-left:6px;vertical-align:2px}
+.stat{color:var(--red);font-weight:600;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.box{background:var(--panel);border:2px solid var(--rule);border-radius:8px;padding:18px 20px}
+.box h3{font-size:18px;margin-bottom:8px}
+.box ul{margin:0;padding-left:1.1em}
+.box p{margin:0}
+#advocacy,#education{background:#f2f8ff}
+#satashkent{background:#effbf8}
+#satashkent h2,#satashkent .meta{color:#007a68}
+/* contact */
+.contact{background:var(--navy);color:var(--onnavy)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.contact h2{font-size:clamp(28px,3.4vw,40px)}
+.contact p{color:var(--onnavy2);margin:10px 0 0;max-width:42ch}
+.clist{display:grid;gap:10px}
+.cl{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;background:#ffffff1f;border:2px solid #ffffff80;border-radius:8px;min-height:52px}
+.cl span{color:var(--sun);font-size:15px;font-weight:600}
+.cl a,.cl b{font-weight:500;overflow-wrap:anywhere;text-decoration:none}
+.cl a:hover{text-decoration:underline}
+button.copy{font:600 15px "IBM Plex Sans",sans-serif;color:var(--navy);background:var(--sun);color:#0f1720;border:0;border-radius:6px;padding:0 16px;min-height:44px;cursor:pointer}
+button.copy:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+footer{font-size:15px;color:var(--soft);text-align:center;padding:18px 16px}
+@media(max-width:860px){.cap .wrap,.sec .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.sec .aside{max-width:none}}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}.row,.axis{grid-template-columns:7.6em minmax(0,1fr)}.row .lbl{font-size:13px}.row .lbl small{font-size:12px;white-space:normal}.ticks span{font-size:12px}}
+@media print{.cap,.contact{background:#fff;color:#000}.cap *,.contact *{color:#000!important;border-color:#999!important}nav,button.copy{display:none}.band{padding-block:14px}}
+@media(prefers-reduced-motion:no-preference){.bar{transform-origin:left;animation:grow .7s ease-out both}@keyframes grow{from{transform:scaleX(0)}}}
+</style>
+</head>
+<body>
+
+<header class="cap band">
+  <div class="wrap">
+    <div>
+      <p class="matter">In the matter of</p>
+      <h1>Bek Isoqjonov</h1>
+      <p class="role">Final-year law student (LLB, Criminal Justice) at Tashkent State University of Law. Court and law-firm practice, plus 1.5 years training and teaching at SATashkent.</p>
+      <div class="seek"><i></i>Seeking a legal internship for Spring 2027</div>
+      <nav class="scroll" aria-label="Sections">
+        <a href="#docket">Docket</a><a href="#legal">Legal practice</a><a href="#advocacy">Advocacy</a><a href="#satashkent">SATashkent</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="figs">
+      <div class="fig1"><b>3</b><span>legal placements</span></div>
+      <div class="fig1"><b>35+</b><span>teachers trained</span></div>
+      <div class="fig1"><b>1490</b><span>SAT score (R&amp;W 750)</span></div>
+      <div class="fig1"><b>2027</b><span>LLB graduation</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band dk" id="docket">
+  <div class="wrap">
+    <h2>The docket: law and teaching, side by side since 2024</h2>
+    <p class="lead">Every placement and role on one timeline. The dashed red slot is the one I am filling next.</p>
+    <div class="key">
+      <span><i style="background:var(--law)"></i>Legal practice</span>
+      <span><i style="background:var(--sat)"></i>SATashkent</span>
+      <span><i style="background:var(--study)"></i>Study</span>
+      <span><i style="border:2px dashed var(--red)"></i>Open: Spring 2027</span>
+    </div>
+    <div class="docket" id="dk"></div>
+    <div class="axis"><div></div><div class="ticks" id="ticks"></div></div>
+  </div>
+</section>
+
+<section class="band sec" id="legal">
+  <div class="wrap">
+    <div>
+      <h2>Three placements, from the courtroom to the law firm</h2>
+      <p class="aside">Criminal court work first, then two Tashkent firms, each a semester long.</p>
+    </div>
+    <div>
+      <article class="entry">
+        <h3>Legal Intern <span class="pill">Current</span></h3>
+        <div class="meta"><span>MY LAWYER Law Firm</span><span>Tashkent</span><span>Sep 2026 – Dec 2026</span></div>
+        <ul>
+          <li>Support practising advocates with legal research, document drafting and case-file preparation.</li>
+          <li>Handle legal administration and client-support tasks on active matters.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <h3>Legal Intern</h3>
+        <div class="meta"><span>Business Lawyers Group</span><span>Tashkent</span><span>Sep 2025 – Dec 2025</span></div>
+        <ul>
+          <li>Assisted lawyers with research and drafting for business clients.</li>
+          <li>Organised case files and provided day-to-day legal support.</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <h3>Judicial Assistant (Intern)</h3>
+        <div class="meta"><span>Ulugnor District Criminal Court</span><span>Yangi Andijon</span><span>Dec 2024 – Jan 2025</span></div>
+        <ul>
+          <li>Helped prepare criminal case materials and court records for the judge.</li>
+          <li>Observed criminal hearings and saw criminal procedure applied in practice.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="advocacy">
+  <div class="wrap">
+    <div>
+      <h2>Advocacy and strategy beyond the classroom</h2>
+      <p class="aside">A simulated ICJ case, and a business strategy built from real customer interviews.</p>
+    </div>
+    <div class="grid2">
+      <div class="box">
+        <h3>Public International Law Moot</h3>
+        <div class="meta"><span>Simulated ICJ</span><span>2026</span></div>
+        <p>Counsel for the Applicant on Issue 3 in <i>Astoriana v. Ravenshout</i>. Drafted the oral pleading.</p>
+      </div>
+      <div class="box">
+        <h3>SATashkent Mini MBA</h3>
+        <div class="meta"><span>Leadership programme led by the CEO</span></div>
+        <p>Ran customer interviews and wrote a market strategy (STP, <i>Playing to Win</i>) for a proposed IELTS mock-test centre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="satashkent">
+  <div class="wrap">
+    <div>
+      <h2>SATashkent: making rules easy to use</h2>
+      <p class="aside">The skill behind good legal work, reading a rule exactly and explaining it plainly, is the one I use every day as a teacher.</p>
+    </div>
+    <div>
+      <article class="entry">
+        <h3>SAT / PSAT English Teacher</h3>
+        <div class="meta"><span>Mar 2026 – Present</span><span>Full-time from Sep 2026</span></div>
+        <ul>
+          <li>Teach four SAT/PSAT English groups; designed a 4-month PSAT English curriculum.</li>
+          <li>Raised student scores by up to <span class="stat">80 points in 2 months</span> (Reading &amp; Writing, reaching 690).</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <h3>Teacher Training Manager</h3>
+        <div class="meta"><span>Sep 2025 – Aug 2026</span></div>
+        <ul><li>Trained <span class="stat">35+ teachers</span>.</li></ul>
+      </article>
+      <article class="entry">
+        <h3>Operations Manager</h3>
+        <div class="meta"><span>Apr 2025 – Aug 2025</span></div>
+        <ul><li>Managed daily operations and execution across the centre.</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="education">
+  <div class="wrap">
+    <div>
+      <h2>Education and skills</h2>
+    </div>
+    <div class="grid2">
+      <div class="box">
+        <h3>Tashkent State University of Law</h3>
+        <div class="meta"><span>LLB, Criminal Justice</span><span>2023 – 2027</span></div>
+        <p>Final year; graduation thesis in progress.</p>
+      </div>
+      <div class="box">
+        <h3>Presidential School in Andijan</h3>
+        <div class="meta"><span>High School Diploma</span><span>2021 – 2023</span></div>
+        <p>A Levels: Mathematics (A), Physics (B), Computer Science (B).</p>
+      </div>
+      <div class="box">
+        <h3>Skills</h3>
+        <ul>
+          <li>Legal research and document drafting</li>
+          <li>Case-file management, criminal procedure</li>
+          <li>Oral advocacy and public speaking</li>
+          <li>Training, curriculum design, operations</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Languages</h3>
+        <ul>
+          <li>Uzbek: native</li>
+          <li>English: fluent (SAT Reading &amp; Writing 750)</li>
+          <li>Russian: beginner</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Available for Spring 2027</h2>
+      <p>Looking for a law firm or legal department where I can take on real research and drafting work.</p>
+    </div>
+    <div class="clist" id="clist"></div>
+  </div>
+</section>
+
+<footer>Bek Isoqjonov · Tashkent, Uzbekistan</footer>
+
+<script>
+{
+  // Fill in your details here; empty fields are hidden.
+  const CONTACT = {
+    email: "bekisoqjon@gmail.com",
+    phone: "+998 93 437 34 27",
+    telegram: "@bekhanid",
+    linkedin: "https://www.linkedin.com/in/bek-isoqjonov-482a1a3a8"
+  };
+
+  const START = new Date(2021, 8, 1), END = new Date(2027, 6, 1), NOW = new Date(2026, 11, 2);
+  const span = END - START;
+  const pct = d => ((d - START) / span * 100);
+  const D = s => { const [y, m] = s.split('-').map(Number); return new Date(y, m - 1, 1); };
+  const endOf = s => { const d = D(s); return new Date(d.getFullYear(), d.getMonth() + 1, 1); };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  const groups = [
+    { name: 'Legal practice', items: [
+      { l: 'MY LAWYER Law Firm', s: 'Legal Intern', a: '2026-09', b: '2026-12', k: 'law' },
+      { l: 'Business Lawyers Group', s: 'Legal Intern', a: '2025-09', b: '2025-12', k: 'law' },
+      { l: 'District Criminal Court', s: 'Judicial Assistant', a: '2024-12', b: '2025-01', k: 'law' },
+      { l: 'Next placement', s: 'Spring 2027', a: '2027-02', b: '2027-05', k: 'open' }
+    ]},
+    { name: 'SATashkent', items: [
+      { l: 'SAT/PSAT English Teacher', s: 'Mar 2026 – now', a: '2026-03', b: 'now', k: 'sat' },
+      { l: 'Teacher Training Manager', s: 'Sep 2025 – Aug 2026', a: '2025-09', b: '2026-08', k: 'sat' },
+      { l: 'Operations Manager', s: 'Apr – Aug 2025', a: '2025-04', b: '2025-08', k: 'sat' }
+    ]},
+    { name: 'Study', items: [
+      { l: 'Tashkent State Univ. of Law', s: 'LLB, to Jun 2027', a: '2023-09', b: '2027-06', k: 'study', fut: true },
+      { l: 'Presidential School, Andijan', s: '2021 – 2023', a: '2021-09', b: '2023-06', k: 'study' }
+    ]}
+  ];
+
+  const bar = it => {
+    const a = D(it.a), b = it.b === 'now' ? NOW : endOf(it.b);
+    const left = pct(a), w = pct(b) - left;
+    if (it.fut) {
+      const nowP = pct(NOW);
+      return `<div class="bar study" style="left:${left}%;width:${nowP - left}%"></div><div class="bar fut" style="left:${nowP}%;width:${pct(b) - nowP}%"></div>`;
+    }
+    return `<div class="bar ${it.k}" style="left:${left}%;width:${w}%" title="${esc(it.l)}"></div>`;
+  };
+
+  const dk = document.getElementById('dk');
+  dk.innerHTML = groups.map(g =>
+    `<div class="group">${esc(g.name)}</div>` +
+    g.items.map(it => `<div class="row"><div class="lbl">${esc(it.l)}<small>${esc(it.s)}</small></div><div class="track">${bar(it)}</div></div>`).join('')
+  ).join('');
+
+  // "Today" line across the track column
+  const nowLine = () => {
+    const old = dk.querySelector('.now'); if (old) old.remove();
+    const track = dk.querySelector('.track'); if (!track) return;
+    const x = track.offsetLeft + track.clientWidth * pct(NOW) / 100;
+    const el = document.createElement('div');
+    el.className = 'now'; el.style.left = x + 'px';
+    el.innerHTML = '<b>Today</b>';
+    dk.appendChild(el);
+  };
+
+  const ticks = document.getElementById('ticks');
+  const drawTicks = () => {
+    const narrow = ticks.clientWidth < 360;
+    const years = [2022, 2023, 2024, 2025, 2026, 2027];
+    ticks.innerHTML = years.map(y => {
+      const t = narrow ? "'" + String(y).slice(2) : y;
+      return `<span style="left:${pct(new Date(y, 0, 1))}%">${t}</span>`;
+    }).join('');
+    nowLine();
+  };
+  const ro = new ResizeObserver(drawTicks);
+  ro.observe(ticks);
+
+  // Contacts
+  const rows = [];
+  if (CONTACT.email) rows.push(['Email', `<a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a>`, CONTACT.email]);
+  if (CONTACT.phone) rows.push(['Phone', `<b>${esc(CONTACT.phone)}</b>`, CONTACT.phone]);
+  if (CONTACT.telegram) rows.push(['Telegram', `<a href="https://t.me/${esc(CONTACT.telegram.replace('@', ''))}">${esc(CONTACT.telegram)}</a>`, CONTACT.telegram]);
+  if (CONTACT.linkedin) rows.push(['LinkedIn', `<a href="${esc(CONTACT.linkedin)}">linkedin.com/in/bek-isoqjonov</a>`, CONTACT.linkedin]);
+  const cl = document.getElementById('clist');
+  cl.innerHTML = rows.map((r, i) => `<div class="cl"><div><span>${r[0]}</span><br>${r[1]}</div><button class="copy" id="copy-${i}" type="button">Copy</button></div>`).join('');
+  rows.forEach((r, i) => {
+    const btn = document.getElementById('copy-' + i);
+    btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(r[2]); btn.textContent = 'Copied'; }
+      catch (e) { btn.textContent = 'Select & copy'; }
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+    });
+  });
+}
+</script>
+</body>
+</html>
