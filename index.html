@@ -166,7 +166,7 @@ footer a{text-decoration:none;border-bottom:1px dotted var(--mute)}
 
   <!-- HOME -->
   <section class="view" id="v-home" aria-label="Home">
-    <p class="intro" data-uz="Men Bek, Toshkent davlat yuridik universitetining bitiruvchi kurs talabasiman. Jinoyat ishlari bo‘yicha sudda va Toshkentdagi ikki yuridik firmada amaliyot o‘taganman, so‘nggi bir yarim yil davomida esa SATashkentda o‘qituvchilarni tayyorlab, SAT ingliz tilidan dars berib kelyapman." data-ru="Я Бек, студент выпускного курса Ташкентского государственного юридического университета. Я проходил практику в уголовном суде и двух юридических фирмах Ташкента, а последние полтора года готовлю преподавателей и преподаю SAT English в SATashkent.">I'm Bek, a final-year law student at Tashkent State University of Law. I've worked in a criminal court and two Tashkent law firms, and for the last year and a half I've trained teachers and taught SAT English at SATashkent.</p>
+    <p class="intro" data-uz="Men Bek, Toshkent davlat yuridik universitetining bitiruvchi kurs talabasiman. Jinoyat ishlari bo‘yicha sudda, tuman ichki ishlar bo‘limida va Toshkentdagi ikki yuridik firmada amaliyot o‘taganman, so‘nggi bir yarim yil davomida esa SATashkentda o‘qituvchilarni tayyorlab, SAT ingliz tilidan dars berib kelyapman." data-ru="Я Бек, студент выпускного курса Ташкентского государственного юридического университета. Я проходил практику в уголовном суде, районном отделе внутренних дел и двух юридических фирмах Ташкента, а последние полтора года готовлю преподавателей и преподаю SAT English в SATashkent.">I'm Bek, a final-year law student at Tashkent State University of Law. I've worked in a criminal court, a district internal affairs department and two Tashkent law firms, and for the last year and a half I've trained teachers and taught SAT English at SATashkent.</p>
     <div class="split">
       <div>
         <p class="intro" data-uz="Hozir 2027-yil bahori uchun haqiqiy huquqiy tadqiqot va hujjat tayyorlash ishlarini bajarishim mumkin bo‘lgan yuridik amaliyot o‘rnini izlayapman." data-ru="Сейчас ищу юридическую стажировку на весну 2027 года, где смогу заниматься настоящими правовыми исследованиями и подготовкой документов.">Now I'm looking for a legal internship for Spring 2027, somewhere I can do real research and drafting work.</p>
@@ -235,6 +235,10 @@ footer a{text-decoration:none;border-bottom:1px dotted var(--mute)}
         <li data-uz="Advokatlarga huquqiy tadqiqot, hujjatlar loyihasini tayyorlash va ish materiallarini rasmiylashtirishda yordam beraman." data-ru="Помогаю адвокатам с правовыми исследованиями, подготовкой документов и оформлением материалов дел.">Support practising advocates with legal research, document drafting and case-file preparation.</li>
         <li data-uz="Joriy ishlar bo‘yicha yuridik-ma’muriy vazifalar va mijozlar bilan ishlashni bajaraman." data-ru="Выполняю юридико-административные задачи и работу с клиентами по текущим делам.">Handle legal administration and client-support tasks on active matters.</li>
       </ul></div></article>
+    <article class="ent" id="e-iib"><div class="ic">IIB</div><div>
+      <div class="eh"><h3 data-uz="Mirobod tumani 2-sonli Ichki ishlar bo‘limi" data-ru="Отдел внутренних дел №2 Мирабадского района">Mirobod District Internal Affairs Department No. 2</h3><span class="dt" data-uz="Fevral – may 2026" data-ru="Фев – май 2026">Feb – May 2026</span></div>
+      <div class="role" data-uz="Amaliyotchi · Toshkent · 4 oy" data-ru="Стажёр · Ташкент · 4 месяца">Intern · Tashkent · 4 months</div>
+    </div></article>
     <article class="ent" id="e-blg"><div class="ic">BLG</div><div>
       <div class="eh"><h3>Business Lawyers Group</h3><span class="dt" data-uz="Sentabr – dekabr 2025" data-ru="Сен – дек 2025">Sep – Dec 2025</span></div>
       <div class="role" data-uz="Yuridik amaliyotchi · Toshkent" data-ru="Стажёр-юрист · Ташкент">Legal Intern · Tashkent</div>
@@ -393,6 +397,7 @@ footer a{text-decoration:none;border-bottom:1px dotted var(--mute)}
   const E = s => s === 'now' ? NOW : (d => new Date(d.getFullYear(), d.getMonth() + 1, 1))(D(s));
   const items = [
     { k: 'law', l: ['MY LAWYER', 'MY LAWYER', 'MY LAWYER'], s: ['Legal Intern', 'Yuridik amaliyotchi', 'Стажёр-юрист'], a: '2026-09', b: '2026-12', v: 'experience', t: 'e-mylawyer' },
+    { k: 'law', l: ['Internal Affairs Dept.', 'Ichki ishlar bo‘limi', 'Отдел внутренних дел'], s: ['Intern, Mirobod', 'Amaliyotchi, Mirobod', 'Стажёр, Мирабад'], a: '2026-02', b: '2026-05', v: 'experience', t: 'e-iib' },
     { k: 'law', l: ['Business Lawyers Group', 'Business Lawyers Group', 'Business Lawyers Group'], s: ['Legal Intern', 'Yuridik amaliyotchi', 'Стажёр-юрист'], a: '2025-09', b: '2025-12', v: 'experience', t: 'e-blg' },
     { k: 'law', l: ['District Criminal Court', 'Tuman jinoyat sudi', 'Районный уголовный суд'], s: ['Judicial Assistant', 'Sudya yordamchisi', 'Помощник судьи'], a: '2024-12', b: '2025-01', v: 'experience', t: 'e-court' },
     { k: 'law open', l: ['Next placement', 'Keyingi amaliyot', 'Следующая практика'], s: ['Spring 2027', '2027-yil bahori', 'Весна 2027'], a: '2027-02', b: '2027-05', v: 'home', t: '' },
