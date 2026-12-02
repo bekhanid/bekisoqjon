@@ -170,7 +170,7 @@ footer a{text-decoration:none;border-bottom:1px dotted var(--mute)}
     <div class="split">
       <div>
         <p class="intro" data-uz="Hozir 2027-yil bahori uchun haqiqiy huquqiy tadqiqot va hujjat tayyorlash ishlarini bajarishim mumkin bo‘lgan yuridik amaliyot o‘rnini izlayapman." data-ru="Сейчас ищу юридическую стажировку на весну 2027 года, где смогу заниматься настоящими правовыми исследованиями и подготовкой документов.">Now I'm looking for a legal internship for Spring 2027, somewhere I can do real research and drafting work.</p>
-        <a class="btn" href="Bek-Isoqjonov-CV.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg><span data-uz="CV yuklab olish" data-ru="Скачать резюме">Download my CV</span></a>
+        <a class="btn" id="cv-dl" href="Bek-Isoqjonov-CV.pdf" download="Bek-Isoqjonov-CV.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg><span data-uz="CV yuklab olish" data-ru="Скачать резюме">Download my CV</span></a>
         <a class="ghost" href="#timeline" data-uz="Xronologiyani ko‘rish →" data-ru="Смотреть хронологию →">See my timeline →</a>
       </div>
       <svg class="art" viewBox="0 0 200 200" role="img" aria-label="Scales of justice on an open book">
@@ -480,6 +480,9 @@ footer a{text-decoration:none;border-bottom:1px dotted var(--mute)}
       el.innerHTML = (LANG !== 'en' && el.dataset[LANG] !== undefined) ? el.dataset[LANG] : el.dataset.en;
     });
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === LANG));
+    const cv = { en: 'Bek-Isoqjonov-CV.pdf', uz: 'Bek-Isoqjonov-CV-UZ.pdf', ru: 'Bek-Isoqjonov-CV-RU.pdf' }[LANG];
+    const dl = document.getElementById('cv-dl');
+    if (dl) { dl.href = cv; dl.setAttribute('download', cv); }
     renderTL(); renderHome();
     try { localStorage.setItem('lang', LANG); } catch (e) {}
   }
