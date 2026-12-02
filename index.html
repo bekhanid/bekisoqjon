@@ -9,7 +9,7 @@
 <meta property="og:description" content="Court and law-firm internships, PAX Moot preparation, IELTS 8.0, and 1.5 years training and teaching at SATashkent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE quiet, personal, first person: a calm notebook page on warm cream, espresso + bronze + olive
    IDEA a personal homepage: short intro, then one section at a time from the menu
@@ -17,17 +17,27 @@
    COLOUR Sky: pale blue #f4f8fc, navy #0f2540, bright blue #2563eb; amber for teaching, teal for moot court
    TYPE Inter throughout
    LAYOUT one centred column ~900px; header name left, menu right; views swap below a rule */
-:root{color-scheme:light;--bg:#f4f8fc;--ink:#0f2540;--soft:#33465e;--mute:#5b6b80;--line:#dbe5f0;--card:#ffffff;--olive:#2563eb;--olive2:#1d4ed8;--otint:#e3edfb;--ochre:#d97706;--slate:#0d9488;--grey:#a7b4c4;--coral:#e5484d;--esp:#0f2540}
+:root{color-scheme:light;--bg:#f4f8fc;--ink:#0f2540;--soft:#33465e;--mute:#5b6b80;--line:#dbe5f0;--card:#ffffff;--olive:#2563eb;--olive2:#1d4ed8;--otint:#e3edfb;--ochre:#d97706;--slate:#0d9488;--grey:#a7b4c4;--coral:#e5484d;--esp:#0f2540;--logo2:#3b82f6;--btn:#2563eb;--onbtn:#fff;--big:#2563eb;--ict-bg:#fdf0dc;--ict:#92520a;--icm-bg:#dcf3f0;--icm:#0b6b63;--ics-bg:#e9eef5;--ics:#46576d;--a0:#0f2540;--a1:#1d4ed8;--a2:#3b82f6;--a3:#d97706;--a4:#f59e0b;--a5:#fbbf24;--b0:#f8fbff;--b1:#dbe5f0;--b2:#c7d3e3;--b3:#aebfd4;--body:Inter,system-ui,sans-serif}
+:root[data-skin=sand]{--bg:#eeebe4;--ink:#1e1d1a;--soft:#3e3c37;--mute:#7f7a6e;--line:#d8d3c6;--card:#e3dfd6;--olive:#1e1d1a;--olive2:#000;--otint:#d8d3c6;--ochre:#9a6b3f;--slate:#5f7a6a;--grey:#b5ae9f;--coral:#b4533c;--esp:#1e1d1a;--logo2:#7f7a6e;--btn:#1e1d1a;--onbtn:#eeebe4;--big:#1e1d1a;--ict-bg:#d8d3c6;--ict:#6b4a2b;--icm-bg:#d8d3c6;--icm:#3f5a4a;--ics-bg:#d8d3c6;--ics:#4e4a42;--a0:#1e1d1a;--a1:#3e3c37;--a2:#6b675d;--a3:#9a6b3f;--a4:#b98a5c;--a5:#d2b48c;--b0:#f6f4ef;--b1:#d8d3c6;--b2:#c9c3b5;--b3:#b5ae9f;--body:"Roboto Mono",ui-monospace,monospace}
+:root[data-skin=warm]{--bg:#fffcf7;--ink:#1f1b18;--soft:#3f3833;--mute:#7a716a;--line:#efe6da;--card:#ffffff;--olive:#d2552a;--olive2:#b4461f;--otint:#fbe7dc;--ochre:#e06a3b;--slate:#3f7d74;--grey:#c9bfb3;--coral:#e06a3b;--esp:#1f1b18;--logo2:#e06a3b;--btn:#e06a3b;--onbtn:#fff;--big:#e06a3b;--ict-bg:#fbe7dc;--ict:#9a3d17;--icm-bg:#e2f0ed;--icm:#2d5f58;--ics-bg:#f3ede5;--ics:#5d554e;--a0:#1f1b18;--a1:#3f3833;--a2:#6d635b;--a3:#e06a3b;--a4:#f08a5d;--a5:#f6b08f;--b0:#fffdf9;--b1:#efe6da;--b2:#e3d7c7;--b3:#d2c3b0;--body:Inter,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 var(--body);overflow-x:clip}
+button,.btn,.filt button,.lang button{font-family:var(--body)!important}
+:root[data-skin=sand] body{font-size:16px;line-height:1.75}
+:root[data-skin=sand] nav a,:root[data-skin=sand] .lang button,:root[data-skin=sand] .filt button,:root[data-skin=sand] .btn,:root[data-skin=sand] .lvl,:root[data-skin=sand] .badge{text-transform:lowercase}
+:root[data-skin=sand] .skc,:root[data-skin=sand] .feature,:root[data-skin=sand] .sc{border-color:transparent}
+:root[data-skin=sand] .vt{font-weight:500;letter-spacing:-.01em}
+:root[data-skin=sand] nav a{font-size:14.5px;padding:7px 11px}
+:root[data-skin=sand] .logo{font-size:22px;letter-spacing:-.02em}
+:root[data-skin=sand] header .wrap{gap:14px 16px}
 a{color:inherit}
 h1,h2,h3{margin:0;letter-spacing:-.015em;line-height:1.25}
 .wrap{max-width:1000px;margin:0 auto;padding-inline:max(5vw,18px)}
 /* header */
 header .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px 28px;padding-block:30px 24px;border-bottom:1px solid var(--line)}
 .logo{font-size:26px;font-weight:700;color:var(--esp);text-decoration:none;white-space:nowrap}
-.logo span{color:#3b82f6}
+.logo span{color:var(--logo2)}
 header .logo{grid-row:1;grid-column:1}
 header nav{grid-row:1;grid-column:2}
 header .lang{grid-row:1;grid-column:3}
@@ -53,7 +63,7 @@ main{padding-block:40px 64px;min-height:60vh}
 .intro{font-size:clamp(19px,2.2vw,22px);line-height:1.75;margin:0 0 28px}
 .split{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:28px;align-items:center}
 .split .intro{margin:0 0 22px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:#2563eb;color:#fff;font:600 17px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--btn);color:var(--onbtn);font:600 17px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
 .btn:hover{background:var(--olive)}
 .btn svg{width:18px;height:18px}
 .ghost{margin-left:16px;font-weight:600;color:var(--olive);text-decoration:none;white-space:nowrap}
@@ -69,7 +79,7 @@ main{padding-block:40px 64px;min-height:60vh}
 .ent{display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;padding-bottom:26px;margin-bottom:26px;border-bottom:1px solid var(--line)}
 .ent:last-child{border:0;margin-bottom:0;padding-bottom:0}
 .ic{width:52px;height:52px;border-radius:12px;background:var(--otint);color:var(--olive2);display:grid;place-items:center;font:700 13px Inter,sans-serif;letter-spacing:.01em}
-.ic.t{background:#fdf0dc;color:#92520a}.ic.m{background:#dcf3f0;color:#0b6b63}.ic.s{background:#e9eef5;color:#46576d}
+.ic.t{background:var(--ict-bg);color:var(--ict)}.ic.m{background:var(--icm-bg);color:var(--icm)}.ic.s{background:var(--ics-bg);color:var(--ics)}
 .eh{display:flex;justify-content:space-between;gap:2px 16px;flex-wrap:wrap;align-items:baseline}
 .eh h3{font-size:21px;font-weight:700}
 .dt{color:var(--mute);font-size:16px;white-space:nowrap}
@@ -122,7 +132,7 @@ main{padding-block:40px 64px;min-height:60vh}
 .skc a{color:var(--olive);font-weight:600}
 .vt{color:var(--esp)}
 .big a{color:inherit;text-decoration:none;border-bottom:2px dotted currentColor}
-.big{font-size:34px;font-weight:700;color:#2563eb;line-height:1.1;margin-top:6px;white-space:nowrap}
+.big{font-size:34px;font-weight:700;color:var(--big);line-height:1.1;margin-top:6px;white-space:nowrap}
 footer .wrap{border-top:1px solid var(--line);padding-block:24px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;color:var(--mute);font-size:15.5px}
 footer a{text-decoration:none;border-bottom:1px dotted var(--mute)}
 :focus-visible{outline:3px solid var(--olive);outline-offset:3px}
@@ -164,24 +174,24 @@ footer a{text-decoration:none;border-bottom:1px dotted var(--mute)}
         <a class="ghost" href="#timeline" data-uz="Xronologiyani ko‘rish →" data-ru="Смотреть хронологию →">See my timeline →</a>
       </div>
       <svg class="art" viewBox="0 0 200 200" role="img" aria-label="Scales of justice on an open book">
-        <ellipse cx="100" cy="182" rx="80" ry="9" fill="#dbe5f0"/>
-        <path d="M22 150 L100 162 L100 176 L22 164 Z" fill="#c7d3e3"/>
-        <path d="M178 150 L100 162 L100 176 L178 164 Z" fill="#aebfd4"/>
-        <path d="M22 146 L100 158 L178 146 L178 150 L100 162 L22 150 Z" fill="#f8fbff"/>
-        <path d="M30 140 L100 151 L170 140 L178 146 L100 158 L22 146 Z" fill="#fffdf6"/>
-        <path d="M100 151 L100 158" stroke="#aebfd4" stroke-width="1.5"/>
-        <rect x="95" y="46" width="10" height="102" rx="3" fill="#1d4ed8"/>
-        <rect x="98" y="46" width="4" height="102" fill="#3b82f6"/>
-        <path d="M80 148 h40 l-6 -10 h-28 Z" fill="#0f2540"/>
-        <rect x="36" y="56" width="128" height="7" rx="3.5" fill="#0f2540"/>
-        <circle cx="100" cy="44" r="9" fill="#d97706"/>
-        <circle cx="97" cy="41" r="3" fill="#fbbf24"/>
-        <path d="M44 63 L28 104 M44 63 L60 104" stroke="#5b6b80" stroke-width="1.6"/>
-        <path d="M156 63 L140 98 M156 63 L172 98" stroke="#5b6b80" stroke-width="1.6"/>
-        <path d="M22 104 h44 a22 12 0 0 1 -44 0 Z" fill="#d97706"/>
-        <path d="M22 104 h44 a22 5 0 0 1 -44 0 Z" fill="#f59e0b"/>
-        <path d="M134 98 h44 a22 12 0 0 1 -44 0 Z" fill="#d97706"/>
-        <path d="M134 98 h44 a22 5 0 0 1 -44 0 Z" fill="#f59e0b"/>
+        <ellipse cx="100" cy="182" rx="80" ry="9" style="fill:var(--b1)"/>
+        <path d="M22 150 L100 162 L100 176 L22 164 Z" style="fill:var(--b2)"/>
+        <path d="M178 150 L100 162 L100 176 L178 164 Z" style="fill:var(--b3)"/>
+        <path d="M22 146 L100 158 L178 146 L178 150 L100 162 L22 150 Z" style="fill:var(--b0)"/>
+        <path d="M30 140 L100 151 L170 140 L178 146 L100 158 L22 146 Z" style="fill:var(--b0)"/>
+        <path d="M100 151 L100 158" style="stroke:var(--b3)" stroke-width="1.5"/>
+        <rect x="95" y="46" width="10" height="102" rx="3" style="fill:var(--a1)"/>
+        <rect x="98" y="46" width="4" height="102" style="fill:var(--a2)"/>
+        <path d="M80 148 h40 l-6 -10 h-28 Z" style="fill:var(--a0)"/>
+        <rect x="36" y="56" width="128" height="7" rx="3.5" style="fill:var(--a0)"/>
+        <circle cx="100" cy="44" r="9" style="fill:var(--a3)"/>
+        <circle cx="97" cy="41" r="3" style="fill:var(--a5)"/>
+        <path d="M44 63 L28 104 M44 63 L60 104" style="stroke:var(--mute)" stroke-width="1.6"/>
+        <path d="M156 63 L140 98 M156 63 L172 98" style="stroke:var(--mute)" stroke-width="1.6"/>
+        <path d="M22 104 h44 a22 12 0 0 1 -44 0 Z" style="fill:var(--a3)"/>
+        <path d="M22 104 h44 a22 5 0 0 1 -44 0 Z" style="fill:var(--a4)"/>
+        <path d="M134 98 h44 a22 12 0 0 1 -44 0 Z" style="fill:var(--a3)"/>
+        <path d="M134 98 h44 a22 5 0 0 1 -44 0 Z" style="fill:var(--a4)"/>
       </svg>
     </div>
     <div class="links" id="links"></div>
@@ -367,6 +377,8 @@ footer a{text-decoration:none;border-bottom:1px dotted var(--mute)}
   ];
   // --------------------------------
 
+  const DEFAULT_SKIN = 'sky'; // 'sky' | 'sand' | 'warm'
+  try { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.dataset.skin = ['sky','sand','warm'].includes(t) ? t : DEFAULT_SKIN; } catch (e) { document.documentElement.dataset.skin = DEFAULT_SKIN; }
   let LANG = 'en';
   const T = (en, uz, ru) => LANG === 'uz' ? uz : LANG === 'ru' ? (ru ?? en) : en;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
