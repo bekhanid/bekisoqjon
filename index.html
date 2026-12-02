@@ -381,7 +381,7 @@ footer a{text-decoration:none;border-bottom:1px dotted var(--mute)}
   ];
   // --------------------------------
 
-  const DEFAULT_SKIN = 'sky'; // 'sky' | 'sand' | 'warm'
+  const DEFAULT_SKIN = 'sand'; // 'sky' | 'sand' | 'warm'
   try { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.dataset.skin = ['sky','sand','warm'].includes(t) ? t : DEFAULT_SKIN; } catch (e) { document.documentElement.dataset.skin = DEFAULT_SKIN; }
   let LANG = 'en';
   const T = (en, uz, ru) => LANG === 'uz' ? uz : LANG === 'ru' ? (ru ?? en) : en;
